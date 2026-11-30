@@ -1,0 +1,55 @@
+// Typed client for the FEED API (apps/api/main.py).
+// Set EXPO_PUBLIC_API_URL in apps/mobile/.env, e.g. http://192.168.1.20:8000 when the
+// phone and laptop share Wi-Fi. "localhost" only works in a simulator or the web preview.
+
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
+
+export type Food = 'cooked_meal' | 'bakery' | 'produce' | 'meat_dairy';
+export type Storage = 'hot_held' | 'chilled' | 'ambient';
+export type Destination = 'donation' | 'feed' | 'compost' | 'biogas';
+
+export interface RouteInput {
+  food: Food;
+  storage: Storage;
+  hours_since_prep: number;
+  kg: number;
+  x: number;
+  y: number;
+  mold_detected: number;
+  spoilage_visible: number;
+}
+
+export interface FacilityOption {
+  facility_id: number;
+  name: string;
+  kind: Destination;
+  road_km: number;
+  transit_h: number;
+  allowed: boolean;
+  reasons: string[];
+  danger_hours: number | null;
+  value: number;
+  spare_kg: number;
+}
+
+export interface RouteResult {
+  destinations: Record<Destination, boolean>;
+  blocked_reasons: Partial<Record<Destination, string[]>>;
+  options: FacilityOption[];
+  chosen: FacilityOption | null;
+  hours_out_at_pickup: number;
+  flagged_concepts: string[];
+}
+
+// Privacy: only metadata and the concept answers are sent. The photo never leaves the phone.
+export async function routeItem(input: RouteInput): Promise<RouteResult> {
+  const res = await fetch(`${API_URL}/v1/route`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    throw new Error(`FEED API error ${res.status}: ${await res.text()}`);
+  }
+  return (await res.json()) as RouteResult;
+}

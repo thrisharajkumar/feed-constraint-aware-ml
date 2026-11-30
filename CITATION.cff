@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "FEED: Constraint-Aware Machine Learning for Climate-Impact-Aware Surplus Food Diversion and Methane Mitigation"
+type: software
+authors:
+  - family-names: Rajkumar
+    given-names: Thrisha
+license: MIT
+repository-code: "https://github.com/thrisharajkumar/feed-constraint-aware-ml"
+url: "https://thrisharajkumar.github.io/feed-constraint-aware-ml"
+version: 0.1.0
+date-released: 2026-11-25
+keywords: [climate change, food waste, methane, machine learning, concept bottleneck models, operations research]
+preferred-citation:
+  type: conference-paper
+  title: "FEED: Constraint-Aware Machine Learning for Climate-Impact-Aware Surplus Food Diversion and Methane Mitigation"
+  authors:
+    - family-names: Rajkumar
+      given-names: Thrisha
+  collection-title: "Tackling Climate Change with Machine Learning workshop at NeurIPS 2026"
+  year: 2026

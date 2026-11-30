@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.jsonl.tmp
+
+# Docs
+site/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+apps/mobile/ios/
+apps/mobile/android/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Data: never commit pilot photos or personal data
+data/raw/
+data/private/
+*.jpg
+*.jpeg
+*.heic
+!docs/assets/*.jpg
+
+# Experiment scratch output
+experiments/original/*.jsonl
+results/quick/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

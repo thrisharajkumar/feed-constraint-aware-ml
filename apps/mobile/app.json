@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "FEED",
+    "slug": "feed-constraint-aware-ml",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E8F5E9",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "feed",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "FEED uses the camera so you can photograph surplus food. The photo stays on your phone.",
+          "photosPermission": "FEED lets you choose a photo of surplus food. The photo stays on your phone.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

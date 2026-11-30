@@ -1,0 +1,2 @@
+# Used by Streamlit Community Cloud. Installs the feed package from the repo root.
+-e .[app]
