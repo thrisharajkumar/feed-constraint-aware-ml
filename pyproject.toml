@@ -56,4 +56,5 @@ ignore = ["N806", "N803", "N812"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]
 markers = ["slow: longer solver runs", "torch: needs the optional ml extra"]
