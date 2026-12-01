@@ -39,3 +39,18 @@ export const storageLabel: Record<Storage, string> = {
   chilled: 'Chilled',
   ambient: 'Room temp',
 };
+
+export const statusColor = {
+  sent: '#f9a825',
+  accepted: '#1565c0',
+  received: '#2e7d32',
+  declined: '#c62828',
+  landfill: '#6b6b6b',
+} as const;
+
+export const kindColor: Record<Destination, string> = {
+  donation: '#2e7d32',
+  feed: '#b26a00',
+  compost: '#00897b',
+  biogas: '#3949ab',
+};

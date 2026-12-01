@@ -9,9 +9,11 @@ interface Props {
   result: RouteResult;
   photoUri: string | null;
   onBack: () => void;
+  /** When set, shows a button to send the item to the chosen facility. */
+  onConfirm?: () => void;
 }
 
-export function ResultScreen({ result, photoUri, onBack }: Props) {
+export function ResultScreen({ result, photoUri, onBack, onConfirm }: Props) {
   const c = result.chosen;
   return (
     <ScrollView contentContainerStyle={styles.page}>
@@ -73,16 +75,27 @@ export function ResultScreen({ result, photoUri, onBack }: Props) {
         <Text style={styles.flag}>Safety concepts flagged: {result.flagged_concepts.join(', ')}</Text>
       )}
 
-      <Pressable style={styles.cta} onPress={onBack}>
-        <Text style={styles.ctaText}>Log another item</Text>
-      </Pressable>
+      {onConfirm ? (
+        <>
+          <Pressable style={styles.cta} onPress={onConfirm} accessibilityRole="button">
+            <Text style={styles.ctaText}>{c ? `Send to ${c.name}` : 'Record (no safe destination)'}</Text>
+          </Pressable>
+          <Pressable style={styles.secondary} onPress={onBack} accessibilityRole="button">
+            <Text style={styles.secondaryText}>Change the details</Text>
+          </Pressable>
+        </>
+      ) : (
+        <Pressable style={styles.cta} onPress={onBack}>
+          <Text style={styles.ctaText}>Log another item</Text>
+        </Pressable>
+      )}
       <Text style={styles.disclaimer}>Prototype with a synthetic demo district. Not for real food-safety decisions.</Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 20, paddingTop: 64, paddingBottom: 48, backgroundColor: colors.bg, gap: 8 },
+  page: { padding: 20, paddingTop: 20, paddingBottom: 48, backgroundColor: colors.bg, gap: 8 },
   thumb: { width: '100%', height: 140, borderRadius: 14 },
   hero: { backgroundColor: colors.brandSoft, borderColor: colors.brand, borderWidth: 2, borderRadius: 16, padding: 18 },
   heroLabel: { color: colors.muted, fontWeight: '600' },
@@ -104,6 +117,8 @@ const styles = StyleSheet.create({
   clockVal: { width: 52, textAlign: 'right', fontWeight: '700', color: colors.ink },
   flag: { color: colors.danger, fontWeight: '600', marginTop: 8 },
   cta: { marginTop: 24, backgroundColor: colors.brand, borderRadius: 28, paddingVertical: 16, alignItems: 'center' },
-  ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
+  ctaText: { color: '#fff', fontSize: 17, fontWeight: '800', textAlign: 'center', paddingHorizontal: 12 },
+  secondary: { marginTop: 10, borderRadius: 28, paddingVertical: 14, alignItems: 'center', borderWidth: 1.5, borderColor: colors.brand },
+  secondaryText: { color: colors.brand, fontSize: 16, fontWeight: '700' },
   disclaimer: { textAlign: 'center', color: colors.muted, fontSize: 12, marginTop: 8 },
 });

@@ -47,8 +47,10 @@ export interface RouteResult {
 }
 
 // Privacy: only metadata and the concept answers are sent. The photo never leaves the phone.
-export async function routeItem(input: RouteInput): Promise<RouteResult> {
-  if (!API_URL) return routeItemOffline(input);
+// remainingKg (spare capacity per facility) is used by the on-device router; the Python API
+// keeps its own capacity, so it is ignored there.
+export async function routeItem(input: RouteInput, remainingKg?: Record<number, number>): Promise<RouteResult> {
+  if (!API_URL) return routeItemOffline(input, remainingKg);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
   try {
@@ -64,7 +66,7 @@ export async function routeItem(input: RouteInput): Promise<RouteResult> {
     return (await res.json()) as RouteResult;
   } catch {
     // Server unreachable or failing: same logic, computed on the phone.
-    return routeItemOffline(input);
+    return routeItemOffline(input, remainingKg);
   } finally {
     clearTimeout(timer);
   }

@@ -21,7 +21,7 @@ const DESTINATIONS: Destination[] = ['donation', 'feed', 'compost', 'biogas'];
 const UNSAFE_CONCEPTS = ['mold_detected', 'spoilage_visible'] as const;
 const CONCEPT_THRESHOLD = 0.5;
 
-interface Facility {
+export interface Facility {
   id: number;
   kind: Destination;
   x: number;
@@ -52,7 +52,9 @@ function travel(x: number, y: number, f: Facility): [number, number] {
   return [d / CFG.speedKmh, d];
 }
 
-export function routeItemOffline(input: RouteInput): RouteResult {
+// remainingKg: spare capacity per facility id (defaults to full capacity), like route_item's
+// remaining_kg argument in Python.
+export function routeItemOffline(input: RouteInput, remainingKg?: Record<number, number>): RouteResult {
   const concepts: Record<string, number> = {
     mold_detected: input.mold_detected,
     spoilage_visible: input.spoilage_visible,
@@ -80,7 +82,7 @@ export function routeItemOffline(input: RouteInput): RouteResult {
       if (spoiled) reasons.push('visible spoilage detected (concept gate)');
     }
     const allowed = reasons.length === 0;
-    const spare = f.capKg;
+    const spare = remainingKg?.[f.id] ?? f.capKg;
     if (allowed && spare < input.kg) reasons.push(`only ${spare.toFixed(0)} kg capacity left`);
     return {
       facility_id: f.id,

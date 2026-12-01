@@ -30,16 +30,22 @@ const PLACES = {
 type Place = keyof typeof PLACES;
 
 interface Props {
-  onResult: (r: RouteResult, photoUri: string | null) => void;
+  onResult: (r: RouteResult, photoUri: string | null, input: RouteInput) => void;
+  /** Starting pick-up point, e.g. the signed-in donor's location. */
+  defaultPlace?: string;
+  /** Spare capacity per facility, so full facilities are skipped. */
+  remainingKg?: Record<number, number>;
 }
 
-export function CaptureScreen({ onResult }: Props) {
+export function CaptureScreen({ onResult, defaultPlace, remainingKg }: Props) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [food, setFood] = useState<Food>('cooked_meal');
   const [storage, setStorage] = useState<Storage>('ambient');
   const [hours, setHours] = useState(2.5);
   const [kg, setKg] = useState(10);
-  const [place, setPlace] = useState<Place>('City centre');
+  const [place, setPlace] = useState<Place>(
+    defaultPlace && defaultPlace in PLACES ? (defaultPlace as Place) : 'City centre',
+  );
   const [mould, setMould] = useState(false);
   const [spoilage, setSpoilage] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -64,7 +70,7 @@ export function CaptureScreen({ onResult }: Props) {
     };
     setBusy(true);
     try {
-      onResult(await routeItem(input), photo);
+      onResult(await routeItem(input, remainingKg), photo, input);
     } catch (e) {
       Alert.alert('Could not reach FEED', String(e));
     } finally {
@@ -135,7 +141,7 @@ function Toggle({ label, value, onChange }: { label: string; value: boolean; onC
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 20, paddingTop: 64, paddingBottom: 48, backgroundColor: colors.bg, gap: 6 },
+  page: { padding: 20, paddingTop: 20, paddingBottom: 48, backgroundColor: colors.bg, gap: 6 },
   h1: { fontSize: 26, fontWeight: '800', color: colors.ink },
   sub: { fontSize: 15, color: colors.muted, marginBottom: 12 },
   h2: { fontSize: 15, fontWeight: '700', color: colors.ink, marginBottom: 10 },
